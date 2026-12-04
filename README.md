@@ -1,4 +1,4 @@
-## Vulkan Renderer
+# Vulkan Renderer
 
 A small real-time renderer written from scratch in C++20 and the raw Vulkan 1.3 API. No engine and no
 wrapper library. It loads a textured OBJ model and draws it spinning with lighting and depth testing, and
@@ -8,7 +8,7 @@ handles window resizing/minimizing.
 
 *Keenan Crane's Spot model, about 5,900 triangles*
 
-# Features
+## Features
 
 - **Modern Vulkan 1.3:** dynamic rendering (no render pass or framebuffer objects) and `synchronization2`
   (`vkCmdPipelineBarrier2`, `vkQueueSubmit2`).
@@ -18,7 +18,7 @@ handles window resizing/minimizing.
 - **Depth buffer** shared by both frames in flight. A barrier orders each frame's depth writes after the previous frame's.
 - **OBJ loader** written for this project. Splits polygons into triangle fans.
 
-# Design notes
+## Design notes
 
 A few decisions that took the most thought:
 
@@ -29,7 +29,7 @@ A few decisions that took the most thought:
   Y-down clip space.
 
 
-# Building (Windows)
+## Building (Windows)
 
 The project builds with GCC from [MSYS2](https://www.msys2.org) (UCRT64) and a Windows install of CMake 3.20 or newer.
 
@@ -45,7 +45,7 @@ The project builds with GCC from [MSYS2](https://www.msys2.org) (UCRT64) and a W
 
 You need a GPU and driver that support Vulkan 1.3.
 
-# What's next
+## What's next
 
 Next I'm implementing **fur in the style of *Shadow of the Colossus***: shell texturing with fins at the silhouette,
 following [Lengyel et al. 2001, "Real-Time Fur over Arbitrary Surfaces"](https://www.hhoppe.com/fur.pdf). 
