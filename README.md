@@ -17,6 +17,7 @@ handles window resizing/minimizing.
 - **Swap chain recreation** on resize and minimize. The pipeline survives because viewport and scissor are dynamic state.
 - **Depth buffer** shared by both frames in flight. A barrier orders each frame's depth writes after the previous frame's.
 - **OBJ loader** written for this project. Splits polygons into triangle fans.
+- **Smooth Normals** Computes smooth per vertex normals so no seam is visible.
 
 # Design notes
 
