@@ -3,6 +3,8 @@
 
 #include <stdexcept>
 
+#define INSTANCECOUNT 8
+
 void App::createCommandPool() {
     VkCommandPoolCreateInfo poolInfo{};
     poolInfo.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO;
@@ -141,7 +143,7 @@ void App::recordCommandBuffer(VkCommandBuffer cmd, uint32_t imageIndex) {
     vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipelineLayout,
                             0, 1, &descriptorSets[currentFrame], 0, nullptr);
 
-    vkCmdDrawIndexed(cmd, static_cast<uint32_t>(indices.size()), 1, 0, 0, 0);
+    vkCmdDrawIndexed(cmd, static_cast<uint32_t>(indices.size()), INSTANCECOUNT, 0, 0, 0);
 
     vkCmdEndRendering(cmd);
 

@@ -16,9 +16,16 @@ layout(location = 0) out vec2 fragTexCoord;
 layout(location = 1) out vec3 fragWorldPos;
 layout(location = 2) out vec3 fragNormal;
 
+const float SHELL_COUNT = 8.0;
+const float FUR_LENGTH = 0.05;
+
 
 void main() {
-    vec4 worldPos = ubo.model * vec4(inPosition, 1.0);
+    float height = float(gl_InstanceIndex + 1) / SHELL_COUNT;
+
+    vec3 shellPos = inPosition + inNormal * (height * FUR_LENGTH);
+
+    vec4 worldPos = ubo.model * vec4(shellPos, 1.0);
     gl_Position = ubo.proj * ubo.view * worldPos;
     fragWorldPos = worldPos.xyz;
     fragTexCoord = inTexCoord;
