@@ -1,3 +1,9 @@
+// Edited from Sascha Willems vulkan tutorial
+
+/* Copyright (c) 2025-2026, Sascha Willems
+ * SPDX-License-Identifier: MIT
+ */
+
 #define VOLK_IMPLEMENTATION
 #include <vulkan/vulkan.h>
 #include <volk/volk.h>
