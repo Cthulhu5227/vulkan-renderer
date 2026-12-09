@@ -8,6 +8,10 @@ along the surface normals.
 
 The whole renderer is one file, [`src/main.cpp`](src/main.cpp). 
 
+![Spot the cow!](docs/screenshot.png)
+
+*Keenan Crane's Spot model, about 5,900 triangles, drawn as 8 fur shells*
+
 ## Features
 
 - **Modern Vulkan 1.3:** dynamic rendering (no render pass or framebuffer objects) and `synchronization2`
