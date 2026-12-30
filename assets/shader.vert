@@ -21,13 +21,15 @@ layout(location = 2) in vec2 inTexCoord;
 layout(location = 0) out vec2 fragTexCoord;
 layout(location = 1) out vec3 fragWorldPos;
 layout(location = 2) out vec3 fragNormal;
+layout(location = 3) out float fragHeight;
 
 const float SHELL_COUNT = 8.0; // keep in sync with shellCount in main.cpp
 const float FUR_LENGTH = 0.05;
 
 void main() {
     // Each instance is one fur shell, pushed out a bit further along the normal
-    float height = float(gl_InstanceIndex + 1) / SHELL_COUNT;
+    float height = float(gl_InstanceIndex)/(SHELL_COUNT-1.0);
+    fragHeight = height;
     vec3 shellPos = inPosition + inNormal * (height * FUR_LENGTH);
 
     mat4 model = data.model[data.selected];
@@ -36,4 +38,6 @@ void main() {
     fragWorldPos = worldPos.xyz;
     fragTexCoord = inTexCoord;
     fragNormal = mat3(model) * inNormal;
+    fragHeight = height;
+
 }

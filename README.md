@@ -50,6 +50,19 @@ the other libraries itself the first time you configure.
 - **GCC and Ninja from MSYS2.** 
 - A GPU/driver that support **Vulkan 1.3**.
 
+### Build and run
+
+Run everything from the repo root; the program loads `assets/` relative to the current folder.
+
+```powershell
+cmake --preset debug          # first time only: downloads the libraries, so it's slow
+cmake --build --preset debug  # also recompiles changed shaders
+.\build\debug\bin\vulkanTutorial.exe
+```
+
+For an optimized build, replace `debug` with `release` in all three. If you have more than one GPU, pass its index
+to choose one, e.g. `vulkanTutorial.exe 1`.
+
 ## What's next
 
 Next I'm implementing **fur in the style of *Shadow of the Colossus***: shell texturing with fins at the silhouette,
