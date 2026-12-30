@@ -30,7 +30,7 @@
 #include <tiny_obj_loader.h>
 
 constexpr uint32_t maxFramesInFlight{ 2 }; // each frame in flight adds latency, so keep it to 2 or 3
-constexpr uint32_t shellCount{ 8 }; // fur shells, drawn as instances. Keep in sync with SHELL_COUNT in shader.vert
+constexpr uint32_t shellCount{ 32 }; // fur shells, drawn as instances. Keep in sync with SHELL_COUNT in shader.vert
 uint32_t imageIndex{ 0 };
 uint32_t frameIndex{ 0 };
 VkInstance instance{ VK_NULL_HANDLE };

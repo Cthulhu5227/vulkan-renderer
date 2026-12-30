@@ -3,14 +3,14 @@
 A small real-time renderer in C++20 and Vulkan 1.3, built by working through Sascha Willems'
 [How to Vulkan](https://www.howtovulkan.com) tutorial and then adapting it. It loads Keenan Crane's Spot the cow
 from an OBJ file, draws it with a KTX texture, lighting and depth testing, and handles window resizing. It's also
-the first step toward shell-textured fur: the cow is drawn as 8 instances, each pushed a little further out
-along the surface normals.
+the first step toward realistic fur: the cow is drawn as 32 instances, each pushed a little further out
+along the surface normals, with most of each one cut away so that only strands of hair remain.
 
 The whole renderer is one file, [`src/main.cpp`](src/main.cpp). 
 
-![Spot the cow!](docs/screenshot.png)
+![Spot the cow, covered in fur](docs/fur-phase1.png)
 
-*Keenan Crane's Spot model, about 5,900 triangles, drawn as 8 fur shells*
+*Keenan Crane's Spot model, about 5,900 triangles, drawn as 32 fur shells*
 
 ## Features
 
@@ -25,6 +25,8 @@ The whole renderer is one file, [`src/main.cpp`](src/main.cpp).
 - **Smooth normals** computed at load time, since `spot.obj` doesn't include any: each triangle's face normal is
   added to its corners and the totals are normalized.
 - **Fur shells:** `shader.vert` draws each instance as one shell, offset along the normal by its height.
+  `shader.frag` gives each cell of a UV grid a random hair length and discards everything outside the hair, which
+  narrows toward its tip. Roots are darkened to fake self-shadowing.
 - **GLSL shaders** compiled to SPIR-V by `glslc` as part of the build.
 
 ## Design notes
@@ -67,7 +69,8 @@ to choose one, e.g. `vulkanTutorial.exe 1`.
 
 Next I'm implementing **fur in the style of *Shadow of the Colossus***: shell texturing with fins at the silhouette,
 following [Lengyel et al. 2001, "Real-Time Fur over Arbitrary Surfaces"](https://www.hhoppe.com/fur.pdf).
-The shells are in place; they still need a noise texture and alpha so each shell shows only strands of hair.
+The strands are in place. Live controls, hair lighting, a noise texture with soft edges, and the fins come next; see
+[the plan](docs/fur-plan.txt).
 
 ## How this was built
 

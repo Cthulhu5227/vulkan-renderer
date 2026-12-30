@@ -23,8 +23,8 @@ layout(location = 1) out vec3 fragWorldPos;
 layout(location = 2) out vec3 fragNormal;
 layout(location = 3) out float fragHeight;
 
-const float SHELL_COUNT = 8.0; // keep in sync with shellCount in main.cpp
-const float FUR_LENGTH = 0.05;
+const float SHELL_COUNT = 32.0; // keep in sync with shellCount in main.cpp
+const float FUR_LENGTH = 0.1;
 
 void main() {
     // Each instance is one fur shell, pushed out a bit further along the normal
